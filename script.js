@@ -3,22 +3,20 @@
   const STORAGE_KEY = 'ftly-theme';
   const root = document.documentElement;
 
-  // Определяем стартовую тему: сохранённая > системная
   const saved = localStorage.getItem(STORAGE_KEY);
   const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const initial = saved || (systemDark ? 'dark' : 'light');
   root.setAttribute('data-theme', initial);
 
-  // Создаём кнопку переключения
   const toggle = document.createElement('button');
   toggle.className = 'theme-toggle';
   toggle.setAttribute('aria-label', 'Переключить тему');
   toggle.innerHTML = `
-    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="4"/>
       <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
     </svg>
-    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
     </svg>
   `;
@@ -31,7 +29,6 @@
     localStorage.setItem(STORAGE_KEY, next);
   });
 
-  // Реагируем на смену системной темы, если пользователь не выбрал вручную
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
     if (!localStorage.getItem(STORAGE_KEY)) {
       root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
@@ -44,14 +41,23 @@ const navButtons = document.querySelectorAll('.demo-nav__btn');
 const screens = document.querySelectorAll('.screen');
 
 function showScreen(name) {
-  screens.forEach(s => s.classList.remove('active'));
+  screens.forEach(s => {
+    if (s.classList.contains('active')) {
+      s.classList.remove('active');
+    }
+  });
   const target = document.getElementById('screen-' + name);
-  if (target) target.classList.add('active');
+  if (target) {
+    target.classList.add('active');
+    // Плавная прокрутка наверх — только если страница прокручена
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 
   navButtons.forEach(b => {
     b.classList.toggle('active', b.dataset.screen === name);
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 navButtons.forEach(btn => {
@@ -100,7 +106,7 @@ if (doneBtn) {
     doneBtn.textContent = 'Отлично! День выполнен ✓';
     doneBtn.disabled = true;
     doneBtn.style.background = 'var(--success-grad)';
-    doneBtn.style.boxShadow = '0 3px 12px rgba(168, 184, 165, 0.3)';
+    doneBtn.style.boxShadow = '0 4px 16px rgba(168, 179, 158, 0.35)';
 
     const fill = document.querySelector('.today__progress-block .progress-bar__fill');
     if (fill) fill.style.width = '100%';
@@ -139,7 +145,7 @@ if (uploadBtn) {
           uploadProgress.classList.add('hidden');
           uploadBtn.textContent = 'Видео отправлено ✓';
           uploadBtn.style.background = 'var(--success-grad)';
-          uploadBtn.style.boxShadow = '0 3px 12px rgba(168, 184, 165, 0.3)';
+          uploadBtn.style.boxShadow = '0 4px 16px rgba(168, 179, 158, 0.35)';
           uploadBtn.style.color = '#fff';
           uploadBtn.disabled = true;
 
@@ -170,20 +176,19 @@ document.querySelectorAll('.bot-message .btn').forEach(btn => {
 });
 
 // ===== ПЛАВНОЕ ПОЯВЛЕНИЕ КАРТОЧЕК =====
+// Только для видимой секции, без мерцания при переключении
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
   document.querySelectorAll('.card, .day-item').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(8px)';
-    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    el.classList.add('reveal');
     observer.observe(el);
   });
 }
