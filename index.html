@@ -3,45 +3,335 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>FTLY — мягкий старт</title>
+  <title>FTLY — учись тренироваться самостоятельно</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app-container">
-    <!-- Глобальная навигация (демо) -->
+
+    <!-- ===== СЛУЖЕБНАЯ ПАНЕЛЬ ДЕМО ===== -->
     <nav class="demo-nav">
-       <span class="demo-nav__label"><img src="logo.svg" width="70" alt="logo"></span>
+      <span class="demo-nav__label"><img src="logo.jpg" width="150" alt="" srcset=""></span>
       <div class="demo-nav__btns">
-        <button class="demo-nav__btn active" data-screen="onboarding">1. Онбординг</button>
-        <button class="demo-nav__btn" data-screen="program">2. Программа</button>
-        <button class="demo-nav__btn" data-screen="today">3. Сегодня</button>
-        <button class="demo-nav__btn" data-screen="progress">4. Прогресс</button>
-        <button class="demo-nav__btn" data-screen="video">5. Видео</button>
-        <button class="demo-nav__btn" data-screen="bot">6. Бот</button>
-        <button class="demo-nav__btn" data-screen="landing">7. Лендинг</button>
-        <button class="demo-nav__btn" data-screen="admin">8. Админка</button>
+        <button class="demo-nav__btn active" data-screen="landing">Главная</button>
+        <button class="demo-nav__btn" data-screen="auth">Регистрация</button>
+        <button class="demo-nav__btn" data-screen="onboarding">Старт</button>
+        <button class="demo-nav__btn" data-screen="program">Программа</button>
+        <button class="demo-nav__btn" data-screen="today">Сегодня</button>
+        <button class="demo-nav__btn" data-screen="progress">Прогресс</button>
+        <button class="demo-nav__btn" data-screen="video">Видео</button>
+        <button class="demo-nav__btn" data-screen="bot">Бот</button>
+        <button class="demo-nav__btn" data-screen="admin">Админка</button>
       </div>
     </nav>
 
-    <!-- 1. Онбординг -->
-    <section id="screen-onboarding" class="screen active">
-      <div class="onboarding">
-        <div class="onboarding__header">
-          <span class="onboarding__step">Шаг 1 из 4</span>
-          <div class="progress-dots">
-            <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <!-- ===== 1. ЛЕНДИНГ (СТАРТОВАЯ СТРАНИЦА) ===== -->
+    <section id="screen-landing" class="screen active">
+      <div class="landing">
+        <header class="landing__header">
+          <span class="logo">RitmIQa</span>
+          <div class="landing__auth-btns">
+            <button class="btn btn--secondary btn--small" data-next="auth">Войти</button>
+            <button class="btn btn--rose btn--small" data-next="auth">Зарегистрироваться</button>
+          </div>
+        </header>
+
+        <div class="landing__hero">
+          <h1 class="landing__title">7 дней — чтобы попробовать.<br>Дальше — чтобы получить результат.</h1>
+          <p class="landing__subtitle">Онлайн-тренировки с живым тренером для женщин-новичков. Мягкий старт, забота, честность.</p>
+          <div class="landing__hero-actions">
+            <button class="btn btn--rose btn--large" data-next="auth">Попробовать бесплатно</button>
+            <p class="landing__hero-note">После регистрации — диагностика уровня самостоятельности</p>
           </div>
         </div>
-        <h1 class="onboarding__question">Как тебя зовут?</h1>
-        <p class="onboarding__hint">Мы будем обращаться к тебе по имени</p>
-        <input type="text" class="field" placeholder="Твоё имя" value="Анна">
-        <div class="onboarding__actions">
-          <button class="btn btn--primary" data-next="program">Далее</button>
+
+        <!-- НАШ ПОДХОД -->
+        <div class="landing__approach card">
+          <span class="landing__approach-badge">Наш подход</span>
+          <h3>Мы не даём готовые решения — мы учим тренироваться самостоятельно</h3>
+          <p>В основе — педагогическая теория учебной самостоятельности. Цикл: <strong>цель → план → действие → рефлексия → коррекция</strong>. Тренер рядом, но не вместо вас. Вы не просто выполняете упражнения — вы учитесь понимать своё тело и управлять своим обучением.</p>
+          <ul class="landing__approach-list">
+            <li><strong>Диагностика</strong> — определяем ваш уровень самостоятельности</li>
+            <li><strong>Поддержка</strong> — тренер даёт обратную связь, но решение за вами</li>
+            <li><strong>Развитие</strong> — от адаптивного уровня к продуктивному</li>
+          </ul>
+        </div>
+
+        <!-- ПОЧЕМУ ЭТО РАБОТАЕТ -->
+        <div class="landing__science card">
+          <h3>Почему это работает</h3>
+          <p>В основе — педагогическая теория учебной самостоятельности: цикл «цель → план → действие → рефлексия → коррекция». Вы не просто тренируетесь — вы учитесь тренироваться самостоятельно. Тренер рядом, но не вместо вас.</p>
+        </div>
+
+        <div class="landing__trainer">
+          <div class="trainer-avatar">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+          </div>
+          <div class="trainer-info">
+            <h3>Мария — твой тренер</h3>
+            <p>Сертифицированный тренер, мама двоих детей. Поможет войти в ритм без стресса.</p>
+          </div>
+        </div>
+
+        <div class="landing__testimonials">
+          <h3>Отзывы</h3>
+          <div class="testimonial-card">
+            <p>«Наконец-то программа, где не нужно убиваться. Мягко, понятно, с поддержкой»</p>
+            <span>— Екатерина, 32</span>
+          </div>
+          <div class="testimonial-card">
+            <p>«7 дней помогли привыкнуть. Осталась на 4 недели — вижу результат»</p>
+            <span>— Ольга, 38</span>
+          </div>
+        </div>
+
+        <div class="landing__faq">
+          <h3>Частые вопросы</h3>
+          <details><summary>Нужно ли оборудование?</summary><p>Нет, все упражнения без инвентаря.</p></details>
+          <details><summary>Сколько времени в день?</summary><p>15–30 минут в зависимости от программы.</p></details>
+          <details><summary>Можно ли с детьми?</summary><p>Да, тренировки короткие и адаптированные.</p></details>
+          <details><summary>Чем вы отличаетесь от других приложений?</summary><p>Мы не просто даём видео — мы развиваем самостоятельность. Тренер даёт обратную связь на ваши видео, а вы учитесь анализировать и корректировать технику сами.</p></details>
+        </div>
+
+        <div class="landing__cta-bottom">
+          <button class="btn btn--rose btn--large" data-next="auth">Зарегистрироваться и начать</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. Выбор программы -->
+    <!-- ===== 2. РЕГИСТРАЦИЯ / ВХОД ===== -->
+    <section id="screen-auth" class="screen">
+      <div class="auth">
+        <h1 class="page-title">Добро пожаловать в FTLY</h1>
+        <p class="page-subtitle">После регистрации вы пройдёте диагностику уровня самостоятельности — это поможет нам подобрать поддержку.</p>
+
+        <div class="auth__tabs">
+          <button class="auth__tab active" data-auth-tab="register">Регистрация</button>
+          <button class="auth__tab" data-auth-tab="login">Вход</button>
+        </div>
+
+        <!-- Регистрация -->
+        <div class="auth__panel active" data-auth-panel="register">
+          <div class="card auth__card">
+            <label class="auth__label" for="reg-name">Имя</label>
+            <input type="text" class="field" id="reg-name" placeholder="Как к вам обращаться">
+
+            <label class="auth__label" for="reg-email">Email</label>
+            <input type="email" class="field" id="reg-email" placeholder="you@example.com">
+
+            <label class="auth__label" for="reg-password">Пароль</label>
+            <input type="password" class="field" id="reg-password" placeholder="Минимум 8 символов">
+
+            <button class="btn btn--rose btn--large" id="reg-submit">Зарегистрироваться</button>
+            <p class="auth__hint">Уже есть аккаунт? <button class="auth__link" data-auth-tab="login">Войти</button></p>
+          </div>
+        </div>
+
+        <!-- Вход -->
+        <div class="auth__panel" data-auth-panel="login">
+          <div class="card auth__card">
+            <label class="auth__label" for="login-email">Email</label>
+            <input type="email" class="field" id="login-email" placeholder="you@example.com">
+
+            <label class="auth__label" for="login-password">Пароль</label>
+            <input type="password" class="field" id="login-password" placeholder="Ваш пароль">
+
+            <button class="btn btn--primary btn--large" id="login-submit">Войти</button>
+            <p class="auth__hint">Нет аккаунта? <button class="auth__link" data-auth-tab="register">Зарегистрироваться</button></p>
+          </div>
+        </div>
+
+        <p class="auth__note">Регистрируясь, вы соглашаетесь с политикой конфиденциальности и обработкой данных.</p>
+      </div>
+    </section>
+
+    <!-- ===== 3. ОНБОРДИНГ (5 шагов) ===== -->
+    <section id="screen-onboarding" class="screen">
+      <div class="onboarding">
+        <div class="onboarding__header">
+          <span class="onboarding__step" id="ob-step-label">Шаг 1 из 5</span>
+          <div class="progress-dots" id="ob-dots">
+            <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+
+        <!-- Шаг 1: Имя -->
+        <div class="onboarding__step-content active" data-ob-step="1">
+          <h1 class="onboarding__question">Как тебя зовут?</h1>
+          <p class="onboarding__hint">Мы будем обращаться к тебе по имени</p>
+          <input type="text" class="field" id="ob-name" placeholder="Твоё имя" value="Анна">
+          <div class="onboarding__actions">
+            <button class="btn btn--primary" id="ob-next-1">Далее</button>
+          </div>
+        </div>
+
+        <!-- Шаг 2: Цель тренировок -->
+        <div class="onboarding__step-content" data-ob-step="2">
+          <h1 class="onboarding__question">Какая у тебя цель?</h1>
+          <p class="onboarding__hint">Выбери, что важнее сейчас — остальное добавим позже</p>
+          <div class="ob-options" id="ob-goals">
+            <button class="ob-option" data-goal="habit">
+              <span class="ob-option__icon">✨</span>
+              <span class="ob-option__text">
+                <strong>Привычка заниматься</strong>
+                <span>Короткие тренировки, чтобы втянуться без давления</span>
+              </span>
+            </button>
+            <button class="ob-option" data-goal="tone">
+              <span class="ob-option__icon">🌸</span>
+              <span class="ob-option__text">
+                <strong>Тонус и лёгкость</strong>
+                <span>Мягко вернуть форму, без перегрузок и боли</span>
+              </span>
+            </button>
+            <button class="ob-option" data-goal="home">
+              <span class="ob-option__icon">🏠</span>
+              <span class="ob-option__text">
+                <strong>Полноценная домашняя тренировка</strong>
+                <span>Всё тело без зала: сила, кардио, растяжка</span>
+              </span>
+            </button>
+            <button class="ob-option" data-goal="weights">
+              <span class="ob-option__icon">🏋️‍♀️</span>
+              <span class="ob-option__text">
+                <strong>Тренировка с весами</strong>
+                <span>Гантели, резинки, утяжелители — дома или в зале</span>
+              </span>
+            </button>
+            <button class="ob-option" data-goal="back">
+              <span class="ob-option__icon">🧘‍♀️</span>
+              <span class="ob-option__text">
+                <strong>Осанка и спина</strong>
+                <span>Снять зажимы, выпрямить осанку, укрепить кор</span>
+              </span>
+            </button>
+            <button class="ob-option" data-goal="face">
+              <span class="ob-option__icon">💆‍♀️</span>
+              <span class="ob-option__text">
+                <strong>Самомассаж лица</strong>
+                <span>Свежесть, лимфодренаж, отдых — 5 минут в день</span>
+              </span>
+            </button>
+          </div>
+          <div class="onboarding__actions">
+            <button class="btn btn--primary" id="ob-next-2" disabled>Далее</button>
+          </div>
+        </div>
+
+        <!-- Шаг 3: Уровень -->
+        <div class="onboarding__step-content" data-ob-step="3">
+          <h1 class="onboarding__question">Какой у тебя уровень?</h1>
+          <p class="onboarding__hint">Честно — так мы подберём темп без перегрузки</p>
+          <div class="ob-options" id="ob-levels">
+            <button class="ob-option" data-level="beginner">
+              <span class="ob-option__icon">🌱</span>
+              <span class="ob-option__text">
+                <strong>Новичок</strong>
+                <span>Давно не занималась или никогда</span>
+              </span>
+            </button>
+            <button class="ob-option" data-level="returning">
+              <span class="ob-option__icon">🌿</span>
+              <span class="ob-option__text">
+                <strong>Возвращаюсь</strong>
+                <span>Занималась раньше, был перерыв</span>
+              </span>
+            </button>
+            <button class="ob-option" data-level="regular">
+              <span class="ob-option__icon">🌳</span>
+              <span class="ob-option__text">
+                <strong>Занимаюсь регулярно</strong>
+                <span>Хочу разнообразить программу</span>
+              </span>
+            </button>
+          </div>
+          <div class="onboarding__actions">
+            <button class="btn btn--primary" id="ob-next-3" disabled>Далее</button>
+          </div>
+        </div>
+
+        <!-- Шаг 4: Противопоказания -->
+        <div class="onboarding__step-content" data-ob-step="4">
+          <h1 class="onboarding__question">Есть противопоказания?</h1>
+          <p class="onboarding__hint">Отметь, если что-то из этого про тебя — мы адаптируем программу</p>
+          <div class="ob-checks" id="ob-contra">
+            <label class="ob-check">
+              <input type="checkbox" value="pregnancy">
+              <span class="ob-check__box"></span>
+              <span class="ob-check__text">Беременность или недавние роды</span>
+            </label>
+            <label class="ob-check">
+              <input type="checkbox" value="spine">
+              <span class="ob-check__box"></span>
+              <span class="ob-check__text">Проблемы со спиной / грыжи</span>
+            </label>
+            <label class="ob-check">
+              <input type="checkbox" value="joints">
+              <span class="ob-check__box"></span>
+              <span class="ob-check__text">Боли в суставах</span>
+            </label>
+            <label class="ob-check">
+              <input type="checkbox" value="pressure">
+              <span class="ob-check__box"></span>
+              <span class="ob-check__text">Скачки давления</span>
+            </label>
+            <label class="ob-check">
+              <input type="checkbox" value="none">
+              <span class="ob-check__box"></span>
+              <span class="ob-check__text">Ничего из перечисленного</span>
+            </label>
+          </div>
+          <p class="ob-disclaimer">Это не диагноз — мы просто подстроим нагрузку и напомним тренеру быть внимательнее.</p>
+          <div class="onboarding__actions">
+            <button class="btn btn--primary" id="ob-next-4">Далее</button>
+          </div>
+        </div>
+
+        <!-- Шаг 5: Диагностика самостоятельности -->
+        <div class="onboarding__step-content" data-ob-step="5">
+          <h1 class="onboarding__question">Диагностика уровня самостоятельности</h1>
+          <p class="onboarding__hint">Это не тест на силу воли — это научно обоснованная диагностика, которая определит, сколько поддержки вам нужно. Наша цель — перевести вас с адаптивного на продуктивный уровень.</p>
+          <div class="ob-options" id="ob-readiness">
+            <button class="ob-option" data-readiness="adaptive">
+              <span class="ob-option__icon">🤝</span>
+              <span class="ob-option__text">
+                <strong>Адаптивный уровень</strong>
+                <span>Нужна поддержка на каждом шаге: подсказки, напоминания, проверка</span>
+              </span>
+            </button>
+            <button class="ob-option" data-readiness="transition">
+              <span class="ob-option__icon">🌿</span>
+              <span class="ob-option__text">
+                <strong>Переходный уровень</strong>
+                <span>Могу сама, но хочу проверять технику и получать обратную связь</span>
+              </span>
+            </button>
+            <button class="ob-option" data-readiness="productive">
+              <span class="ob-option__icon">🌳</span>
+              <span class="ob-option__text">
+                <strong>Продуктивный уровень</strong>
+                <span>Хочу сама ставить цели и анализировать. Тренер — консультант</span>
+              </span>
+            </button>
+          </div>
+          <div class="onboarding__actions">
+            <button class="btn btn--primary" id="ob-next-5" disabled>Далее</button>
+          </div>
+        </div>
+
+        <!-- Финальный экран онбординга -->
+        <div class="onboarding__step-content" data-ob-step="done">
+          <div class="ob-done">
+            <div class="ob-done__icon">✨</div>
+            <h1 class="onboarding__question">Готово, <span id="ob-done-name">Анна</span>!</h1>
+            <p class="onboarding__hint" id="ob-done-summary">Мы подобрали для тебя мягкий старт.</p>
+            <button class="btn btn--rose btn--large" data-next="program">К программам</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. ПРОГРАММА ===== -->
     <section id="screen-program" class="screen">
       <div class="program">
         <h1 class="page-title">Выбери программу</h1>
@@ -61,11 +351,18 @@
             <span class="program-card__meta">28 дней · 20–30 мин/день</span>
             <button class="btn btn--primary" data-next="today">Выбрать</button>
           </div>
+          <div class="card program-card" data-program="face">
+            <div class="program-card__badge">5 минут в день</div>
+            <h2 class="program-card__title">Самомассаж лица</h2>
+            <p class="program-card__desc">Ежедневная практика: лимфодренаж, снятие зажимов, свежий вид</p>
+            <span class="program-card__meta">Ежедневно · 5 мин</span>
+            <button class="btn btn--secondary" data-next="face">Открыть</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Сегодня -->
+    <!-- ===== 5. СЕГОДНЯ ===== -->
     <section id="screen-today" class="screen">
       <div class="today">
         <div class="today__top">
@@ -87,13 +384,53 @@
           </div>
           <span class="today__progress-label">Прогресс дня: 3 из 5 упражнений</span>
         </div>
+
+        <!-- Цикл самостоятельности -->
+        <div class="card self-cycle">
+          <h3 class="self-cycle__title">Цикл самостоятельности</h3>
+          <p class="self-cycle__intro">Этот цикл — основа нашего подхода. Вы не просто выполняете упражнения — вы учитесь тренироваться сами.</p>
+          <ol class="self-cycle__list">
+            <li class="self-cycle__step self-cycle__step--done">
+              <span class="self-cycle__num">1</span>
+              <div><strong>Цель</strong><p>Мягкая растяжка спины</p></div>
+            </li>
+            <li class="self-cycle__step self-cycle__step--done">
+              <span class="self-cycle__num">2</span>
+              <div><strong>План</strong><p>3 из 5 упражнений</p></div>
+            </li>
+            <li class="self-cycle__step self-cycle__step--current">
+              <span class="self-cycle__num">3</span>
+              <div><strong>Действие</strong><p>Выполни упражнения</p></div>
+            </li>
+            <li class="self-cycle__step">
+              <span class="self-cycle__num">4</span>
+              <div><strong>Рефлексия</strong><p>Ответь: что было легко, что трудно</p></div>
+            </li>
+            <li class="self-cycle__step">
+              <span class="self-cycle__num">5</span>
+              <div><strong>Коррекция</strong><p>Тренер учтёт это в следующем дне</p></div>
+            </li>
+          </ol>
+        </div>
+
         <div class="today__actions">
           <button class="btn btn--primary btn--large" id="done-btn">Выполнено</button>
+        </div>
+
+        <!-- Рефлексия после выполнения -->
+        <div class="card reflection-card hidden" id="reflection-card">
+          <h3 class="reflection-card__title">Что было легко, а что — трудно?</h3>
+          <div class="reflection-card__options">
+            <button class="reflection-option" data-reflect="easy">Было легко</button>
+            <button class="reflection-option" data-reflect="hard">Было трудно</button>
+            <button class="reflection-option" data-reflect="mixed">По-разному</button>
+          </div>
+          <p class="reflection-card__hint">Тренер увидит это и скорректирует следующий день</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. Прогресс -->
+    <!-- ===== 6. ПРОГРЕСС ===== -->
     <section id="screen-progress" class="screen">
       <div class="progress-screen">
         <h1 class="page-title">Прогресс</h1>
@@ -102,17 +439,34 @@
           <div class="progress-bar__fill" style="width: 10%"></div>
         </div>
         <span class="progress-screen__label">3 из 28 дней</span>
-        <div class="days-list" id="days-list">
-          <!-- генерируется JS -->
+
+        <div class="card self-level">
+          <h3 class="self-level__title">Уровень самостоятельности</h3>
+          <div class="self-level__bar">
+            <div class="self-level__fill" style="width: 35%"></div>
+          </div>
+          <div class="self-level__labels">
+            <span class="self-level__label active">Адаптивный</span>
+            <span class="self-level__label">Продуктивный</span>
+          </div>
+          <p class="self-level__hint">Наша цель — перевести вас с адаптивного на продуктивный уровень. Это и есть результат.</p>
         </div>
+
+        <div class="card self-level-graph">
+          <h3 class="self-level-graph__title">Динамика самостоятельности</h3>
+          <div class="self-level-graph__chart" id="self-level-chart"></div>
+          <p class="self-level-graph__hint">Адаптивный → продуктивный: переход по мере прохождения программы</p>
+        </div>
+
+        <div class="days-list" id="days-list"></div>
       </div>
     </section>
 
-    <!-- 5. Отправить видео -->
+    <!-- ===== 7. ВИДЕО ===== -->
     <section id="screen-video" class="screen">
       <div class="video-upload">
         <h1 class="page-title">Отправить видео тренеру</h1>
-        <p class="page-subtitle">Запиши короткое видео (до 1 минуты) и отправь на проверку</p>
+        <p class="page-subtitle">Запиши короткое видео (до 1 минуты) и отправь на проверку. Обратная связь тренера — это не оценка. Это рефлексия: вы сами решаете, что изменить.</p>
         <div class="card video-upload__card">
           <div class="video-upload__icon">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10,9 15,12 10,15"/></svg>
@@ -130,10 +484,96 @@
             <span>Ожидает ответа тренера</span>
           </div>
         </div>
+
+        <div class="card reflection-card hidden" id="video-reflection">
+          <h3 class="reflection-card__title">Что ты изменишь в следующем подходе?</h3>
+          <div class="reflection-card__options">
+            <button class="reflection-option" data-reflect="arm">Подниму руку выше</button>
+            <button class="reflection-option" data-reflect="tempo">Замедлю темп</button>
+            <button class="reflection-option" data-reflect="breath">Слежу за дыханием</button>
+          </div>
+          <p class="reflection-card__hint">Это попадёт в твой цифровой след — тренер увидит</p>
+        </div>
       </div>
     </section>
 
-    <!-- 6. Состояния бота -->
+    <!-- ===== 8. САМОМАССАЖ ЛИЦА ===== -->
+    <section id="screen-face" class="screen">
+      <div class="face-massage">
+        <div class="today__top">
+          <span class="today__day">Ежедневная практика · 5 минут</span>
+          <span class="today__streak" id="face-streak">🌿 0 из 3 сегодня</span>
+        </div>
+        <h1 class="page-title">Самомассаж лица</h1>
+        <p class="page-subtitle">Мягкое пробуждение кожи: лимфодренаж, снятие зажимов, свежий вид. Делай утром или вечером.</p>
+
+        <div class="card face-hero">
+          <div class="face-hero__visual">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M9 10h.01M15 10h.01M9 15c.8.6 1.8 1 3 1s2.2-.4 3-1"/>
+            </svg>
+          </div>
+          <div class="face-hero__info">
+            <h3 class="face-hero__title">Утренний лимфодренаж</h3>
+            <p class="face-hero__desc">3 минуты · без масла · стоя у зеркала</p>
+            <div class="face-hero__timer" id="face-timer">03:00</div>
+            <button class="btn btn--rose" id="face-start-btn">Начать практику</button>
+          </div>
+        </div>
+
+        <div class="face-steps">
+          <h3 class="face-steps__title">Техника · 5 шагов</h3>
+          <ol class="face-steps__list">
+            <li class="face-step">
+              <span class="face-step__num">1</span>
+              <div>
+                <strong>Разогрев ладоней</strong>
+                <p>Потри ладони друг о друга 10 секунд — почувствуй тепло.</p>
+              </div>
+            </li>
+            <li class="face-step">
+              <span class="face-step__num">2</span>
+              <div>
+                <strong>Поглаживание лба</strong>
+                <p>От центра лба к вискам, 5 медленных движений.</p>
+              </div>
+            </li>
+            <li class="face-step">
+              <span class="face-step__num">3</span>
+              <div>
+                <strong>Скулы и щёки</strong>
+                <p>От носа к ушам, лёгким нажимом, 5 повторов.</p>
+              </div>
+            </li>
+            <li class="face-step">
+              <span class="face-step__num">4</span>
+              <div>
+                <strong>Лимфодренаж по шее</strong>
+                <p>Поглаживание от подбородка к ключицам, 5 движений.</p>
+              </div>
+            </li>
+            <li class="face-step">
+              <span class="face-step__num">5</span>
+              <div>
+                <strong>Финал — «умывание»</strong>
+                <p>Лёгкие круговые движения по лицу, 10 секунд, для расслабления.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="face-note">
+          <p><strong>Безопасность:</strong> без сильных нажимов, без растягивания кожи. При острых воспалениях, травмах, повышенном давлении — отложи.</p>
+        </div>
+
+        <div class="face-actions">
+          <button class="btn btn--primary btn--large" id="face-done-btn">Отметить выполнено</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. БОТ ===== -->
     <section id="screen-bot" class="screen">
       <div class="bot-states">
         <h1 class="page-title">Состояния бота</h1>
@@ -143,7 +583,7 @@
             <div class="bot-message__bubble">
               <p><strong>Привет, Анна!</strong> 👋</p>
               <p>Добро пожаловать в FTLY. Твой первый шаг — мягкий, без давления. Начнём?</p>
-              <button class="btn btn--small btn--primary">Начать</button>
+              <button class="btn btn--small btn--rose">Начать</button>
             </div>
           </div>
           <div class="bot-message bot-message--reminder">
@@ -165,52 +605,18 @@
               <button class="btn btn--small btn--primary">Узнать больше</button>
             </div>
           </div>
+          <div class="bot-message bot-message--level">
+            <span class="bot-message__avatar">🤖</span>
+            <div class="bot-message__bubble">
+              <p>🌳 <strong>Ты перешла на продуктивный уровень!</strong></p>
+              <p>Теперь ты сама ставишь цели и анализируешь технику. Тренер — рядом, но не вместо тебя. Это и есть наш подход.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Лендинг -->
-    <section id="screen-landing" class="screen">
-      <div class="landing">
-        <header class="landing__header">
-          <span class="logo">FTLY</span>
-          <button class="btn btn--primary btn--small">Начать</button>
-        </header>
-        <div class="landing__hero">
-          <h1 class="landing__title">7 дней — чтобы попробовать.<br>Дальше — чтобы получить результат.</h1>
-          <p class="landing__subtitle">Онлайн-тренировки с живым тренером для женщин-новичков. Мягкий старт, забота, честность.</p>
-          <button class="btn btn--primary btn--large">Попробовать бесплатно</button>
-        </div>
-        <div class="landing__trainer">
-          <div class="trainer-avatar">
-            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
-          </div>
-          <div class="trainer-info">
-            <h3>Мария — твой тренер</h3>
-            <p>Сертифицированный тренер, мама двоих детей. Поможет войти в ритм без стресса.</p>
-          </div>
-        </div>
-        <div class="landing__testimonials">
-          <h3>Отзывы</h3>
-          <div class="testimonial-card">
-            <p>«Наконец-то программа, где не нужно убиваться. Мягко, понятно, с поддержкой»</p>
-            <span>— Екатерина, 32</span>
-          </div>
-          <div class="testimonial-card">
-            <p>«7 дней помогли привыкнуть. Осталась на 4 недели — вижу результат»</p>
-            <span>— Ольга, 38</span>
-          </div>
-        </div>
-        <div class="landing__faq">
-          <h3>Частые вопросы</h3>
-          <details><summary>Нужно ли оборудование?</summary><p>Нет, все упражнения без инвентаря.</p></details>
-          <details><summary>Сколько времени в день?</summary><p>15–30 минут в зависимости от программы.</p></details>
-          <details><summary>Можно ли с детьми?</summary><p>Да, тренировки короткие и адаптированные.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Админка тренера -->
+    <!-- ===== 10. АДМИНКА ===== -->
     <section id="screen-admin" class="screen">
       <div class="admin">
         <aside class="admin__sidebar">
@@ -267,6 +673,7 @@
               <button class="btn btn--small btn--secondary">Открыть</button>
             </div>
           </div>
+
           <div class="admin__detail card">
             <h3>Карточка клиента: Анна К.</h3>
             <div class="admin-video">
@@ -277,6 +684,22 @@
               <label for="trainer-comment">Комментарий тренера:</label>
               <textarea id="trainer-comment" class="field" rows="3" placeholder="Напишите комментарий...">Отличная работа! Обрати внимание на дыхание.</textarea>
               <button class="btn btn--primary btn--small">Отправить</button>
+            </div>
+
+            <div class="admin-reflection">
+              <h4 class="admin-reflection__title">Цифровой след (основа педагогической диагностики)</h4>
+              <div class="admin-reflection__row">
+                <span class="admin-reflection__label">После упражнения:</span>
+                <span class="admin-reflection__value">«Было трудно»</span>
+              </div>
+              <div class="admin-reflection__row">
+                <span class="admin-reflection__label">После видео:</span>
+                <span class="admin-reflection__value">«Замедлю темп»</span>
+              </div>
+              <div class="admin-reflection__row">
+                <span class="admin-reflection__label">Уровень самостоятельности:</span>
+                <span class="admin-reflection__value admin-reflection__value--accent">Адаптивный → переходный</span>
+              </div>
             </div>
           </div>
         </main>
