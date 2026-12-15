@@ -255,7 +255,7 @@ body::after {
 .app-container {
   position: relative;
   z-index: 1;
-    background: url('woman.jpeg') center center no-repeat;
+   /* background: url('woman.jpeg') center center no-repeat;*/
 }
 
 .app-container::after {
@@ -1235,7 +1235,7 @@ body::after {
 
 .landing__header {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   padding: 20px 0;
   margin-bottom: 48px;
